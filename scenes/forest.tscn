@@ -155,6 +155,7 @@ spawn_point = NodePath("../SpawnPoint")
 [node name="DebugHUD" parent="." unique_id=770356309 instance=ExtResource("4_yj5dr")]
 
 [node name="Environment" parent="." unique_id=127690895 instance=ExtResource("11_eomrh")]
+fast_forward = true
 
 [node name="TerraBrush" type="TerraBrush" parent="." unique_id=1124876626]
 dataPath = "res://scenes/Forest"

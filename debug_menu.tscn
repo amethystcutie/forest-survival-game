@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d2jmyjnc0ri3f"]
+
+[sub_resource type="GDScript" id="GDScript_ebwep"]
+script/source = "extends Node
+
+@export var enable_debugging := false
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="DebugMenu" type="Node" unique_id=1066178370]
+script = SubResource("GDScript_ebwep")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Forest survival game"
-config/version="v0.3-alpha"
+config/version="v0.4-alpha"
 run/main_scene="uid://cy3nyvp0b8vyq"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
@@ -24,6 +24,7 @@ AudioManager="*uid://fbnd4geplthg"
 TimeManager="*uid://ic3ti7co3b7q"
 GameSettings="*uid://kjys6y8808qw"
 SceneManager="*uid://b7tngb7uoojt1"
+DebugMenu="*uid://d2jmyjnc0ri3f"
 
 [display]
 

@@ -22,6 +22,12 @@ func _ready() -> void:
 	$UI/Control/Buttons/NewGameButton.pressed.connect(func():
 		SceneManager.change_scene("res://scenes/forest.tscn"))
 		
+	$UI/Control/Buttons/OptionsButton.pressed.connect(func():
+		$UI/AnimationPlayer.play("options_open"))
+		
+	$UI/OptionsMenu/MarginContainer/VBoxContainer/Header/BackButton.pressed.connect(func():
+		$UI/AnimationPlayer.play("options_close"))
+		
 	$UI/Control/Buttons/CreditsButton.pressed.connect(func():
 		$UI/AnimationPlayer.play("credits_open"))
 		

@@ -16,6 +16,7 @@
 [ext_resource type="Material" uid="uid://q3wg3j5h21lp" path="res://assets/materials/bark.tres" id="8_8ekit"]
 [ext_resource type="Material" uid="uid://7aeknkg6eva6" path="res://assets/materials/rock.tres" id="9_n4uci"]
 [ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="9_qqxfm"]
+[ext_resource type="PackedScene" uid="uid://c2ckiwcguc3qa" path="res://scenes/ui/options_menu.tscn" id="10_1mexh"]
 [ext_resource type="PackedScene" uid="uid://cyyrmpnmi75f3" path="res://assets/models/character/witch.fbx" id="10_877pj"]
 [ext_resource type="AnimationLibrary" uid="uid://bytv7d21sjauf" path="res://assets/animations/UAL1_Standard.glb" id="11_ayp64"]
 [ext_resource type="AnimationLibrary" uid="uid://bt0os51pkfqg1" path="res://assets/animations/UAL2_Standard.glb" id="12_y2j7i"]
@@ -80,6 +81,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(960, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OptionsMenu:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, -540)]
+}
 
 [sub_resource type="Animation" id="Animation_qpknu"]
 resource_name = "credits_close"
@@ -108,6 +121,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(-960, 0), Vector2(-960, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OptionsMenu:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, -540)]
 }
 
 [sub_resource type="Animation" id="Animation_wabu5"]
@@ -138,12 +163,108 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(960, 0), Vector2(0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OptionsMenu:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, -540)]
+}
+
+[sub_resource type="Animation" id="Animation_4ovp2"]
+resource_name = "options_close"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-960, 0), Vector2(-960, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CreditsMenu:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, 540)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OptionsMenu:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(960, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1mexh"]
+resource_name = "options_open"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-960, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CreditsMenu:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, 540)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OptionsMenu:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(960, 0), Vector2(960, 0), Vector2(0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3e805"]
 _data = {
 &"RESET": SubResource("Animation_j4d8q"),
 &"credits_close": SubResource("Animation_qpknu"),
-&"credits_open": SubResource("Animation_wabu5")
+&"credits_open": SubResource("Animation_wabu5"),
+&"options_close": SubResource("Animation_4ovp2"),
+&"options_open": SubResource("Animation_1mexh")
 }
 
 [sub_resource type="ZoneResource" id="ZoneResource_q85j6"]
@@ -317,7 +438,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 960.0
-offset_right = 960.0001
+offset_right = 960.0005
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -374,6 +495,12 @@ h5 = SubResource("Resource_ei00g")
 h6 = SubResource("Resource_75tx2")
 hr_color = Color(0.89481866, 0.8499592, 1, 1)
 metadata/_custom_type_script = "uid://dbap0gqox0ty1"
+
+[node name="OptionsMenu" parent="UI" unique_id=1584521079 instance=ExtResource("10_1mexh")]
+offset_left = 960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = -540.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=1987919677]
 libraries/ = SubResource("AnimationLibrary_3e805")

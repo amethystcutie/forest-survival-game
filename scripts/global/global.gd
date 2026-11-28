@@ -40,7 +40,7 @@ func _ready() -> void:
 func on_update_settings() -> void:
 	var theme = preload("uid://71fle6rpettp")
 	
-	if GameSettings.legible_font:
+	if GameSettings.active_profile.legible_font:
 		theme.default_font = preload("uid://cj3uh5h8ncj0k")
 	else:
 		theme.default_font = preload("uid://dyyvjio5ta25r")

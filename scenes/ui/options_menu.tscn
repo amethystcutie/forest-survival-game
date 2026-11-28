@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c2ckiwcguc3qa"]
+
+[node name="OptionsMenu" type="Control" unique_id=1584521079]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1723090771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1576884661]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1991986907]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=557354888]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_hover_color = Color(0.98646766, 0.8233954, 0.7914164, 1)
+theme_override_font_sizes/font_size = 32
+text = "<~"
+flat = true
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=1710788722]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Options"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=694494770]
+layout_mode = 2
+size_flags_vertical = 3
