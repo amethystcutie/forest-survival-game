@@ -8,6 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://bm7dot7t7u1q4" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/StarField.jpg" id="6_5vmjm"]
 [ext_resource type="Texture2D" uid="uid://c1vwcdcdvb74a" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/Milkyway.jpg" id="7_3pe4o"]
 
+[sub_resource type="Gradient" id="Gradient_my8gc"]
+offsets = PackedFloat32Array(0, 0.52255636, 1)
+colors = PackedColorArray(0, 0.02016081, 0.0841979, 1, 0.6111647, 0.5799266, 0.57876164, 1, 0.8940728, 0.88117486, 0.7949009, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_i8ip6"]
+gradient = SubResource("Gradient_my8gc")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_65srx"]
 shader = ExtResource("1_my8gc")
 shader_parameter/sky_visible = true
@@ -61,8 +68,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.024607113, 0.024607113)
-shader_parameter/cirrus_position2 = Vector2(0.024607113, 0.024607113)
+shader_parameter/cirrus_position1 = Vector2(0.034647897, 0.034647897)
+shader_parameter/cirrus_position2 = Vector2(0.034647897, 0.034647897)
 shader_parameter/cirrus_texture = ExtResource("2_i8ip6")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -72,7 +79,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(0.12303732, 0.12303732)
+shader_parameter/cumulus_position = Vector2(0.17324282, 0.17324282)
 shader_parameter/cumulus_texture = ExtResource("3_r6q8r")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -119,3 +126,8 @@ volumetric_fog_albedo = Color(0.6313726, 0.7764706, 1, 1)
 volumetric_fog_emission = Color(0.032967977, 0.032967992, 0.03296798, 1)
 volumetric_fog_anisotropy = 0.15
 volumetric_fog_sky_affect = 0.412
+adjustment_enabled = true
+adjustment_brightness = 1.14
+adjustment_contrast = 1.095
+adjustment_saturation = 1.02
+adjustment_color_correction = SubResource("GradientTexture1D_i8ip6")

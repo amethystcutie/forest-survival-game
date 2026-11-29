@@ -152,6 +152,32 @@ metadata/_custom_type_script = "uid://dgf66dbt7wgxn"
 inventory = SubResource("Resource_lvx2t")
 spawn_point = NodePath("../SpawnPoint")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Player/CameraPivot" parent_id_path=PackedInt32Array(1810151707, 491397845) index="1" unique_id=2084368144]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0.048709154, -0.4413523)
+light_color = Color(0.963739, 0.807931, 0.7204486, 1)
+light_volumetric_fog_energy = 3.0
+omni_range = 10.0
+
+[node name="GeneralSkeleton" parent="Player/Model/witch" parent_id_path=PackedInt32Array(1810151707, 748576642) index="0" unique_id=684220577]
+bones/0/position = Vector3(0.0045429403, 0.8070462, -0.080669895)
+bones/0/rotation = Quaternion(-0.03947227, -0.11592282, -0.004610502, 0.99246293)
+bones/2/rotation = Quaternion(0.0992455, 0.00011443087, 0.0002502533, 0.995063)
+bones/3/rotation = Quaternion(0.09924549, 0.00032607114, 0.00024347936, 0.99506295)
+bones/4/rotation = Quaternion(-0.099245384, -0.00022060047, -0.00025743185, 0.99506295)
+bones/5/rotation = Quaternion(0.071806505, 0.09578144, 0.007176775, 0.99278307)
+bones/7/rotation = Quaternion(0.49278995, 0.524805, 0.52803, -0.4504688)
+bones/8/rotation = Quaternion(-0.045524787, 0.8202954, -0.57004184, 0.009763806)
+bones/9/rotation = Quaternion(0.18789615, -0.66165566, 0.18704297, 0.7013714)
+bones/15/rotation = Quaternion(0.5449364, -0.4733092, -0.47572854, -0.50269794)
+bones/16/rotation = Quaternion(0.07542009, 0.82237494, -0.5638422, -0.009657599)
+bones/17/rotation = Quaternion(0.28979698, 0.5509084, -0.20813495, 0.7544518)
+bones/23/rotation = Quaternion(-0.0007977038, 0.13926882, 0.98366493, -0.114048086)
+bones/24/rotation = Quaternion(0.018431695, 0.9792266, -0.16820322, 0.111728355)
+bones/25/rotation = Quaternion(-0.094685756, 0.7232892, -0.6839946, 0.0062424964)
+bones/28/rotation = Quaternion(0.0008806115, -0.09163371, 0.9878017, 0.12589872)
+bones/29/rotation = Quaternion(-0.039498914, 0.92683625, -0.10918194, -0.3570627)
+bones/30/rotation = Quaternion(0.1712851, 0.63576996, -0.7526338, -0.00064272434)
+
 [node name="DebugHUD" parent="." unique_id=770356309 instance=ExtResource("4_yj5dr")]
 
 [node name="Environment" parent="." unique_id=127690895 instance=ExtResource("11_eomrh")]
@@ -170,7 +196,7 @@ physics_interpolation_mode = 2
 metadata/_edit_lock_ = false
 
 [node name="ItemSpawner" parent="." unique_id=1128196208 instance=ExtResource("21_qavbn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0345917, -7.000125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.84098, 5.0345917, -37.426353)
 stack = SubResource("Resource_c2vyo")
 time = 10.0
 
@@ -232,3 +258,6 @@ playlist = Dictionary[int, ExtResource("28_u01n2")]({
 1: SubResource("Resource_1kho5"),
 2: SubResource("Resource_qu0hn")
 })
+
+[editable path="Player"]
+[editable path="Player/Model/witch"]
