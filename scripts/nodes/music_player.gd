@@ -6,8 +6,6 @@ extends AudioStreamPlayer
 @onready var base_volume := volume_linear
 
 func _ready() -> void:
-	if Engine.is_embedded_in_editor(): return
-	
 	next()
 	finished.connect(func():
 		_on_finish()
@@ -19,7 +17,7 @@ func _ready() -> void:
 func next() -> void:
 	stop()
 	stream = _get_current_track()
-	play()
+	play(0.0)
 
 func _process(_delta: float) -> void:
 	if get_playback_position() < fade_time:

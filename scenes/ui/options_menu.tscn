@@ -1,5 +1,14 @@
 [gd_scene format=3 uid="uid://c2ckiwcguc3qa"]
 
+[ext_resource type="Script" uid="uid://ek2xb1id4acb" path="res://scripts/ui/options_menu.gd" id="1_ta2k2"]
+[ext_resource type="Texture2D" uid="uid://c65kcmuqhoyvo" path="res://assets/textures/ui/icons/volume_up_24dp_E3E3E3.svg" id="2_wj2x4"]
+[ext_resource type="Texture2D" uid="uid://8rlyqocus30o" path="res://assets/textures/ui/icons/volume_off_24dp_E3E3E3.svg" id="3_imaij"]
+
+[sub_resource type="Curve" id="Curve_imaij"]
+_limits = [0.0, 60.0, 0.0, 9.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.25), 0.0, 0.0, 0, 0, Vector2(2, 0.5), 0.0, 0.0, 0, 0, Vector2(3, 1), 0.0, 0.0, 0, 0, Vector2(4, 2), 0.0, 0.0, 0, 0, Vector2(5, 5), 0.0, 0.0, 0, 0, Vector2(6, 10), 0.0, 0.0, 0, 0, Vector2(7, 20), 0.0, 0.0, 0, 0, Vector2(8, 30), 0.0, 0.0, 0, 0, Vector2(9, 60), 0.0, 0.0, 0, 0]
+point_count = 10
+
 [node name="OptionsMenu" type="Control" unique_id=1584521079]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +16,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ta2k2")
+time_speed_curve = SubResource("Curve_imaij")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1723090771]
 layout_mode = 1
@@ -22,6 +33,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1576884661]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Header" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1991986907]
 layout_mode = 2
@@ -44,3 +56,276 @@ horizontal_alignment = 1
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=694494770]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/scroll_hint_vertical_color = Color(0.89261824, 0.35435846, 0.6160892, 1)
+draw_focus_border = true
+scroll_vertical = 104
+horizontal_scroll_mode = 0
+scroll_hint_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1770256811]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Item" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=56065879]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Item" unique_id=687212318]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Label:"
+
+[node name="SoundsHeading" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1851554946]
+layout_mode = 2
+text = "Sounds"
+horizontal_alignment = 1
+
+[node name="GameVolume" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=350755618]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Volume of game sounds"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GameVolume" unique_id=1507262103]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Game Volume:"
+
+[node name="MuteButton" type="TextureButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GameVolume" unique_id=784714649]
+custom_minimum_size = Vector2(40, 33)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("2_wj2x4")
+texture_pressed = ExtResource("3_imaij")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GameVolume" unique_id=938149176]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+step = 0.5
+value = 100.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GameVolume" unique_id=687286381]
+custom_minimum_size = Vector2(39, 25)
+layout_mode = 2
+text = "100%"
+
+[node name="MusicVolume" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1071257191]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Volume of music"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume" unique_id=146272099]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Music Volume:"
+
+[node name="MuteButton" type="TextureButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume" unique_id=246761802]
+custom_minimum_size = Vector2(40, 33)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("2_wj2x4")
+texture_pressed = ExtResource("3_imaij")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume" unique_id=1633023353]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+step = 0.5
+value = 100.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume" unique_id=423476279]
+custom_minimum_size = Vector2(39, 25)
+layout_mode = 2
+text = "100%"
+
+[node name="InterfaceHeading" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1948114779]
+layout_mode = 2
+text = "Interface"
+horizontal_alignment = 1
+
+[node name="Language" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=793372281]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "What language to use for the game"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Language" unique_id=1811423910]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Language:"
+
+[node name="OptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Language" unique_id=199321744]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 1
+popup/item_0/text = "English"
+popup/item_0/id = 0
+
+[node name="LegibleFont" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1532374956]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Use a more readable font (Lexend) for all user interfaces instead of the default"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/LegibleFont" unique_id=1627190860]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Use Legible Font:"
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/LegibleFont" unique_id=411810722]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GraphicsHeading" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=64882755]
+layout_mode = 2
+text = "Graphics"
+horizontal_alignment = 1
+
+[node name="GraphicsProfile" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1240651806]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Preset graphics profiles"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsProfile" unique_id=1422747695]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Graphics Profile:"
+
+[node name="OptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsProfile" unique_id=1839148160]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 5
+popup/item_0/text = "Ultra"
+popup/item_0/id = 0
+popup/item_1/text = "High"
+popup/item_1/id = 1
+popup/item_2/text = "Medium"
+popup/item_2/id = 2
+popup/item_3/text = "Low"
+popup/item_3/id = 3
+popup/item_4/text = "Potato"
+popup/item_4/id = 4
+
+[node name="GraphicsSettings" type="FoldableContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1232848863]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Graphics Settings"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings" unique_id=2098140942]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer" unique_id=1555534494]
+layout_mode = 2
+
+[node name="GlobalIllumination" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer/VBoxContainer" unique_id=124592197]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Use SDFGI (Signed Distance Field Global Illumination) to simulate light bouncing. This is very performance-intensive."
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer/VBoxContainer/GlobalIllumination" unique_id=1611808378]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Global Illumination:"
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer/VBoxContainer/GlobalIllumination" unique_id=1710862265]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VolumetricFog" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer/VBoxContainer" unique_id=1619561157]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Volumetric fog looks better in some cases than depth-based fog, but may lower performance on lower-end devices"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer/VBoxContainer/VolumetricFog" unique_id=1042414624]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Volumetric Fog:"
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsSettings/MarginContainer/VBoxContainer/VolumetricFog" unique_id=663829414]
+layout_mode = 2
+size_flags_horizontal = 3
+button_pressed = true
+
+[node name="DebugHeading" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1992182549]
+layout_mode = 2
+text = "Debug"
+horizontal_alignment = 1
+
+[node name="EnableDebug" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1253386474]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Enables debugging options. Not meant for normal gameplay."
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/EnableDebug" unique_id=1100407025]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Enable Debug Settings:"
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/EnableDebug" unique_id=1011429652]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DebugContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=627912841]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TimeScale" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugContainer" unique_id=2004792613]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Speed up time"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugContainer/TimeScale" unique_id=1341133037]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Time Scale:"
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugContainer/TimeScale" unique_id=267660474]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 9.0
+step = 0.5
+value = 3.0
+scrollable = false
+tick_count = 10
+ticks_position = 3
+
+[node name="ValueLabel" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugContainer/TimeScale" unique_id=427980024]
+custom_minimum_size = Vector2(63, 25)
+layout_mode = 2
+text = "Normal"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1905532301]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ExportButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=613615919]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Export Settings"
+
+[node name="ImportButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1821703168]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Import Settings"
+
+[node name="ResetButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=161668340]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9735567, 0.72443634, 0.61875194, 1)
+text = "Reset all settings"

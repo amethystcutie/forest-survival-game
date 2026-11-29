@@ -2,6 +2,32 @@
 
 [ext_resource type="FontFile" uid="uid://dyyvjio5ta25r" path="res://assets/fonts/FingerPaint-Regular.ttf" id="1_e7bfs"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3taad"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.12033536, 0.09685554, 0.19726896, 0.69411767)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6523904, 0.61145526, 0.8270409, 0.69411767)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 4
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0)
+shadow_size = 12
+
 [resource]
 default_font = ExtResource("1_e7bfs")
 default_font_size = 16
+TooltipLabel/colors/font_color = Color(1, 0.8232348, 0.8714676, 1)
+TooltipLabel/font_sizes/font_size = 14
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_3taad")

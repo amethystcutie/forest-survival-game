@@ -7,6 +7,7 @@ func change_scene(path: String, action: Callable = func(): pass) -> void:
 	action.call()
 	get_tree().change_scene_to_file(path)
 	await get_tree().scene_changed
+	get_tree().paused = false
 	$CanvasLayer/AnimationPlayer.play("fade_in")
 	await $CanvasLayer/AnimationPlayer.animation_finished
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

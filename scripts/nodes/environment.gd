@@ -29,25 +29,27 @@ var evening_time: float
 var night_time: float
 
 func _ready() -> void:
-	Global.environment = self
-	
 	sun_time = sun_time_day
 	time = day_start
 	day = 1
+	
+	Global.environment = self
+	update_times()
+	
+	GameSettings.update_settings.connect(update_times)
+	
+func update_times() -> void:
 	time_of_day = TimeManager.DayTime.DAY
 	
 	minutes_per_day = day_length + evening_length + night_length
-	if fast_forward: seconds_per_day = minutes_per_day
+	if GameSettings.active_profile.debug_mode: 
+		seconds_per_day = minutes_per_day * (60.0 / GameSettings.active_profile.debug_settings.time_scale)
 	else: seconds_per_day = minutes_per_day * 60.0
 	delta_multiplier = 24.0 / seconds_per_day
 	
 	day_time = day_start
 	evening_time = day_length * 24.0 / minutes_per_day + day_time
 	night_time = evening_length * 24.0 / minutes_per_day + evening_time
-	
-	print(day_time)
-	print(evening_time)
-	print(night_time)
 
 func _process(delta: float) -> void:
 	if is_static: 

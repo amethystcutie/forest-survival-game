@@ -41,7 +41,6 @@ transform = Transform3D(0, -0.46684495, 0.8843392, 0.9681664, -0.22135666, -0.11
 light_color = Color(0.572549, 0.776471, 0.956863, 1)
 light_energy = 0.0
 light_volumetric_fog_energy = 4.0
-shadow_enabled = true
 directional_shadow_mode = 0
 
 [node name="SkyDome" type="Node" parent="Sky3D" unique_id=619039578]

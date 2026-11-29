@@ -120,6 +120,7 @@ _data = {
 }
 
 [node name="SceneManager" type="Node" unique_id=87671007]
+process_mode = 3
 script = ExtResource("1_g58rr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=464105494]

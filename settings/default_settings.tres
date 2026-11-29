@@ -1,13 +1,20 @@
 [gd_resource type="Resource" script_class="SettingsProfile" format=3 uid="uid://bno6fghjnjhjg"]
 
-[ext_resource type="Script" uid="uid://d1f0rxa3o1sc7" path="res://scripts/global/graphics_profile.gd" id="1_oegst"]
-[ext_resource type="Script" uid="uid://vojcylqi31ug" path="res://scripts/global/settings_profile.gd" id="1_ypa8k"]
+[ext_resource type="Script" uid="uid://d1f0rxa3o1sc7" path="res://scripts/global/settings/graphics_profile.gd" id="1_oegst"]
+[ext_resource type="Script" uid="uid://di6rlnvrq20i2" path="res://scripts/global/settings/debug_settings.gd" id="1_qho2n"]
+[ext_resource type="Script" uid="uid://vojcylqi31ug" path="res://scripts/global/settings/settings_profile.gd" id="2_qho2n"]
+
+[sub_resource type="Resource" id="Resource_oinuj"]
+script = ExtResource("1_qho2n")
+metadata/_custom_type_script = "uid://di6rlnvrq20i2"
 
 [sub_resource type="Resource" id="Resource_ta2k2"]
 script = ExtResource("1_oegst")
 metadata/_custom_type_script = "uid://d1f0rxa3o1sc7"
 
 [resource]
-script = ExtResource("1_ypa8k")
+script = ExtResource("2_qho2n")
 graphics = SubResource("Resource_ta2k2")
+debug_mode = true
+debug_settings = SubResource("Resource_oinuj")
 metadata/_custom_type_script = "uid://vojcylqi31ug"
