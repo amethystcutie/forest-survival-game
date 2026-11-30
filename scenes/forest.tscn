@@ -10,14 +10,13 @@
 [ext_resource type="Script" uid="uid://cdu2cg43ub8dd" path="res://scripts/items/item_stack.gd" id="14_cf55d"]
 [ext_resource type="Image" uid="uid://dvsti7llxil40" path="res://scenes/Forest/Heightmap_0_0.res" id="19_65srx"]
 [ext_resource type="Image" uid="uid://dgpj3sp8e5i5v" path="res://scenes/Forest/Splatmap_0_0_0.res" id="20_di3lw"]
-[ext_resource type="PackedScene" uid="uid://bdom7t3rb0ajb" path="res://scenes/objects/item_spawner.tscn" id="21_qavbn"]
-[ext_resource type="Resource" uid="uid://bnfr26e27sukl" path="res://registry/items/rock.tres" id="22_c2vyo"]
 [ext_resource type="PackedScene" uid="uid://b8vrmo3yfko0d" path="res://scenes/time_music.tscn" id="27_soql2"]
 [ext_resource type="Texture2D" uid="uid://oaexdmr344vv" path="res://assets/textures/terrain/snow/Snow010A_1K-JPG_Color.jpg" id="28_a88r6"]
 [ext_resource type="Script" uid="uid://dgf66dbt7wgxn" path="res://scripts/nodes/music/playlist_resource.gd" id="28_u01n2"]
 [ext_resource type="Texture2D" uid="uid://bd4ioqs61ib3l" path="res://assets/textures/terrain/snow/Snow010A_1K-JPG_NormalGL.jpg" id="29_okwed"]
 [ext_resource type="Texture2D" uid="uid://c263my4etawvh" path="res://assets/textures/terrain/snow/Snow010A_1K-JPG_Roughness.jpg" id="30_eos0w"]
 [ext_resource type="AudioStream" uid="uid://cy44nwyff0it5" path="res://assets/sounds/music/dusk.mp3" id="30_qu0hn"]
+[ext_resource type="PackedScene" uid="uid://cvt2kcepjaa1m" path="res://scenes/objects/resource_nodes/boulder.tscn" id="30_soql2"]
 [ext_resource type="AudioStream" uid="uid://bmubyljotffn4" path="res://assets/sounds/music/melancholy_piano_bgm.ogg" id="31_u01n2"]
 [ext_resource type="Image" uid="uid://b4dbhqqgab1he" path="res://scenes/Forest/Splatmap_0_0_1.res" id="33_len2l"]
 [ext_resource type="Image" uid="uid://bjqmocpnuttfr" path="res://scenes/Forest/Snow_0_0.res" id="36_a8hxt"]
@@ -48,11 +47,6 @@ snowImage = ExtResource("36_a8hxt")
 
 [sub_resource type="ZonesResource" id="ZonesResource_lhlip"]
 zones = Array[ZoneResource]([SubResource("ZoneResource_8wf4g")])
-
-[sub_resource type="Resource" id="Resource_c2vyo"]
-script = ExtResource("14_cf55d")
-item = ExtResource("22_c2vyo")
-metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
 
 [sub_resource type="BoxMesh" id="BoxMesh_igjew"]
 size = Vector3(283.32806, 20, 91.69301)
@@ -136,24 +130,24 @@ light_volumetric_fog_energy = 3.0
 omni_range = 10.0
 
 [node name="GeneralSkeleton" parent="Player/Model/witch" parent_id_path=PackedInt32Array(1810151707, 748576642) index="0" unique_id=684220577]
-bones/0/position = Vector3(0.003483632, 0.8037068, -0.081253484)
-bones/0/rotation = Quaternion(-0.03511739, -0.11594192, -0.004101834, 0.99262655)
-bones/2/rotation = Quaternion(0.10081111, 0.00011488943, 0.00024938653, 0.99490565)
-bones/3/rotation = Quaternion(0.1008117, 0.0003273346, 0.00024264095, 0.99490553)
-bones/4/rotation = Quaternion(-0.10081135, -0.00022142807, -0.00025675507, 0.9949056)
-bones/5/rotation = Quaternion(0.05494539, 0.0956702, 0.008527318, 0.99385893)
-bones/7/rotation = Quaternion(0.4996361, 0.52240294, 0.5301197, -0.4432065)
-bones/8/rotation = Quaternion(-0.023928367, 0.82382286, -0.56625926, 0.009699051)
-bones/9/rotation = Quaternion(0.1734105, -0.6781686, 0.18063232, 0.6909328)
-bones/15/rotation = Quaternion(0.5516468, -0.47173786, -0.47701716, -0.49558437)
-bones/16/rotation = Quaternion(0.06167354, 0.8200952, -0.5688105, -0.009742606)
-bones/17/rotation = Quaternion(0.28740788, 0.55893505, -0.21133439, 0.7485494)
-bones/23/rotation = Quaternion(-0.00082185474, 0.15505128, 0.9808936, -0.117500216)
-bones/24/rotation = Quaternion(0.020630915, 0.97554886, -0.1889085, 0.11041899)
-bones/25/rotation = Quaternion(-0.09533141, 0.7166855, -0.6908209, 0.00635235)
-bones/28/rotation = Quaternion(0.0009505597, -0.07562392, 0.98783123, 0.13590279)
-bones/29/rotation = Quaternion(-0.049957138, 0.92387664, -0.1371756, -0.35375014)
-bones/30/rotation = Quaternion(0.17100419, 0.62428653, -0.7622476, 0.0016178268)
+bones/0/position = Vector3(0.0011196526, 0.8021134, -0.08139329)
+bones/0/rotation = Quaternion(-0.034353666, -0.11594505, -0.004012625, 0.9926533)
+bones/2/rotation = Quaternion(0.09598347, 0.000113563416, 0.00025202002, 0.9953829)
+bones/3/rotation = Quaternion(0.096020766, 0.0003234644, 0.00024531377, 0.9953793)
+bones/4/rotation = Quaternion(-0.09602072, -0.00021887892, -0.00025879787, 0.9953794)
+bones/5/rotation = Quaternion(0.04706578, 0.09550592, 0.010214426, 0.9942631)
+bones/7/rotation = Quaternion(0.5026407, 0.52132463, 0.53102356, -0.4399852)
+bones/8/rotation = Quaternion(-0.013402012, 0.82560056, -0.5640133, 0.009660585)
+bones/9/rotation = Quaternion(0.16295807, -0.68695444, 0.17378853, 0.686539)
+bones/15/rotation = Quaternion(0.55459386, -0.4710286, -0.47757137, -0.49242586)
+bones/16/rotation = Quaternion(0.060013242, 0.8198215, -0.56938213, -0.009752451)
+bones/17/rotation = Quaternion(0.2871549, 0.5597748, -0.21166916, 0.74792415)
+bones/23/rotation = Quaternion(-0.00083961745, 0.16019414, 0.9797591, -0.12003891)
+bones/24/rotation = Quaternion(0.021395069, 0.97409624, -0.19657123, 0.109720334)
+bones/25/rotation = Quaternion(-0.0966277, 0.7145372, -0.6928546, 0.0072444025)
+bones/28/rotation = Quaternion(0.00097361894, -0.069598265, 0.98781544, 0.13919765)
+bones/29/rotation = Quaternion(-0.054616027, 0.92224634, -0.14973627, -0.35221845)
+bones/30/rotation = Quaternion(0.17036058, 0.61882377, -0.7668279, 0.0030848687)
 
 [node name="DebugHUD" parent="." unique_id=770356309 instance=ExtResource("4_yj5dr")]
 
@@ -171,11 +165,6 @@ snowDefinition = SubResource("SnowResource_lr7uy")
 terrainZones = SubResource("ZonesResource_lhlip")
 physics_interpolation_mode = 2
 metadata/_edit_lock_ = false
-
-[node name="ItemSpawner" parent="." unique_id=1128196208 instance=ExtResource("21_qavbn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.84098, 5.0345917, -37.426353)
-stack = SubResource("Resource_c2vyo")
-time = 10.0
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=1758717302]
 transform = Transform3D(0.99533033, 0, -0.09652713, 0, 1, 0, 0.09652713, 0, 0.99533033, -0.1628151, -13.568578, 29.1128)
@@ -235,6 +224,21 @@ playlist = Dictionary[int, ExtResource("28_u01n2")]({
 1: SubResource("Resource_1kho5"),
 2: SubResource("Resource_qu0hn")
 })
+
+[node name="Boulder" parent="." unique_id=1104171789 instance=ExtResource("30_soql2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8763523, -1.3658452, 0)
+
+[node name="Boulder2" parent="." unique_id=218155048 instance=ExtResource("30_soql2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.823433, -0.4705608, 0.3157493)
+
+[node name="Boulder3" parent="." unique_id=1265140091 instance=ExtResource("30_soql2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1328468, 2.0167716, -74.469376)
+
+[node name="Boulder4" parent="." unique_id=1314034070 instance=ExtResource("30_soql2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.688095, 1.1876926, -57.449287)
+
+[node name="Boulder5" parent="." unique_id=1462192583 instance=ExtResource("30_soql2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.512375, -0.4063967, -35.52704)
 
 [editable path="Player"]
 [editable path="Player/Model/witch"]

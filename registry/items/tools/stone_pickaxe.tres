@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ToolItem" format=3 uid="uid://dt8oajawc8mjf"]
+
+[ext_resource type="Script" uid="uid://236sjup78h18" path="res://scripts/items/tool_item.gd" id="1_ovbeh"]
+[ext_resource type="Texture2D" uid="uid://ddj47xwq8hdj5" path="res://assets/textures/items/stone_pickaxe.png" id="2_ovbeh"]
+
+[resource]
+script = ExtResource("1_ovbeh")
+tool_type = 1
+tool_tier = 1
+name = "Stone Pickaxe"
+texture = ExtResource("2_ovbeh")
+max_count = 1
+metadata/_custom_type_script = "uid://236sjup78h18"

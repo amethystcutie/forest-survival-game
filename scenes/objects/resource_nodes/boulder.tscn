@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cvt2kcepjaa1m"]
+
+[ext_resource type="PackedScene" uid="uid://cpucb4nhx41al" path="res://scenes/objects/resource_node.tscn" id="1_3dnlq"]
+[ext_resource type="AudioStream" uid="uid://dqiow3djt2g2i" path="res://assets/sounds/wood.ogg" id="2_1kikm"]
+[ext_resource type="Script" uid="uid://cdu2cg43ub8dd" path="res://scripts/items/item_stack.gd" id="3_c1rfk"]
+[ext_resource type="Resource" uid="uid://bnfr26e27sukl" path="res://registry/items/rock.tres" id="4_bof7b"]
+[ext_resource type="Texture2D" uid="uid://bfvtfx6efuq8w" path="res://assets/textures/terrain/rock/Rock051_1K-JPG_Color.jpg" id="5_7iox8"]
+[ext_resource type="Texture2D" uid="uid://cieixlrrxbkr1" path="res://assets/textures/terrain/rock/Rock051_1K-JPG_Displacement.jpg" id="6_rmqg3"]
+[ext_resource type="Texture2D" uid="uid://dp1xosjdg54ji" path="res://assets/textures/terrain/rock/Rock051_1K-JPG_NormalGL.jpg" id="7_cd3nf"]
+
+[sub_resource type="Resource" id="Resource_t4jrd"]
+script = ExtResource("3_c1rfk")
+item = ExtResource("4_bof7b")
+count = 10
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[sub_resource type="Resource" id="Resource_my8gc"]
+script = ExtResource("3_c1rfk")
+item = ExtResource("4_bof7b")
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[sub_resource type="SphereMesh" id="SphereMesh_1kikm"]
+height = 0.6
+is_hemisphere = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1rfk"]
+albedo_texture = ExtResource("5_7iox8")
+normal_enabled = true
+normal_texture = ExtResource("7_cd3nf")
+heightmap_enabled = true
+heightmap_texture = ExtResource("6_rmqg3")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7dkvi"]
+radius = 3.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c1rfk"]
+radius = 2.0
+
+[node name="Boulder" unique_id=2101333332 node_paths=PackedStringArray("model", "hitbox", "collider") instance=ExtResource("1_3dnlq")]
+drops = Array[ExtResource("3_c1rfk")]([SubResource("Resource_t4jrd")])
+model = NodePath("Model")
+hitbox = NodePath("Area3D")
+collider = NodePath("CollisionShape3D")
+required_tool = 1
+tool_tier = 1
+max_health = 4
+hit_sound = ExtResource("2_1kikm")
+passive_drops = Array[ExtResource("3_c1rfk")]([SubResource("Resource_my8gc")])
+min_passive_time = 6.0
+max_passive_time = 20.0
+passive_min_offset = Vector3(2, 1, 0)
+passive_max_offset = Vector3(4, 1.5, 0)
+
+[node name="Model" type="Node3D" parent="." index="0" unique_id=1984135744]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model" index="0" unique_id=818441649]
+mesh = SubResource("SphereMesh_1kikm")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1rfk")
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=1491875565]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=638715564]
+shape = SubResource("SphereShape3D_7dkvi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=762794109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("SphereShape3D_c1rfk")
