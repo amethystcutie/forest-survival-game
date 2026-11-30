@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GraphicsProfile" format=3 uid="uid://dhshvbkd3agvl"]
+
+[ext_resource type="Script" uid="uid://d1f0rxa3o1sc7" path="res://scripts/global/settings/graphics_profile.gd" id="1_w3jmt"]
+
+[resource]
+script = ExtResource("1_w3jmt")
+sdfgi = false
+metadata/_custom_type_script = "uid://d1f0rxa3o1sc7"

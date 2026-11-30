@@ -10,6 +10,11 @@ extends StaticBody3D
 @export var max_health: int = 3
 @export var hit_sound: AudioStream
 @export var break_sound: AudioStream
+@export var passive_drops: Array[ItemStack]
+@export var min_passive_time := 10.0
+@export var max_passive_time := 30.0
+@export var passive_min_offset := Vector3(1.0, 1.0, 0.0)
+@export var passive_max_offset := Vector3(1.0, 1.0, 0.0)
 
 @export_category("Respawning")
 @export var respawns := true
@@ -23,9 +28,21 @@ var player: Player
 
 var hit := false
 
+@export var decorative := false
+
 func _ready() -> void:
+	if decorative: return
 	hitbox.body_entered.connect(on_hitbox_enter)
 	hitbox.body_exited.connect(on_hitbox_leave)
+	spawn_passive()
+	
+func spawn_passive() -> void:
+	if passive_drops.is_empty(): return
+	var pos := passive_min_offset.move_toward(passive_max_offset, randf()).rotated(Vector3.UP, randf_range(0, TAU))
+	if !depleted:
+		Global.spawn_item(passive_drops.pick_random(), global_position + pos)
+		print("passive at %s", pos)
+	get_tree().create_timer(randf_range(min_passive_time, max_passive_time)).timeout.connect(spawn_passive)
 
 func on_hitbox_enter(body: Node3D) -> void:
 	print(body.name)

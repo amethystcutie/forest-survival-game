@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://c6r2yqhmfm85l" path="res://scenes/objects/resource_nodes/spruce_tree.tscn" id="13_877pj"]
 [ext_resource type="PackedScene" uid="uid://c0jetnrex8nhm" path="res://scenes/objects/resource_nodes/oak_tree.tscn" id="14_ayp64"]
 [ext_resource type="PackedScene" uid="uid://dotvw5487djh" path="res://scenes/objects/resource_nodes/maple_tree.tscn" id="15_y2j7i"]
+[ext_resource type="Shader" uid="uid://1lj8g3in2k88" path="res://shaders/fire.gdshader" id="19_qqxfm"]
 [ext_resource type="PackedScene" uid="uid://bupwdu8x7deod" path="res://scenes/global_music.tscn" id="23_qch7b"]
 [ext_resource type="Script" uid="uid://dgf66dbt7wgxn" path="res://scripts/nodes/music/playlist_resource.gd" id="24_1mexh"]
 [ext_resource type="AudioStream" uid="uid://bogebovh1r4l2" path="res://assets/sounds/music/chill_bgm.mp3" id="24_4ovp2"]
@@ -545,6 +546,35 @@ _data = {
 &"spin": SubResource("Animation_btxxm")
 }
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_6ud2m"]
+top_radius = 0.3633281
+bottom_radius = 0.48432812
+height = 1.3932495
+radial_segments = 7
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Gradient" id="Gradient_ktljq"]
+offsets = PackedFloat32Array(0, 0.4593496, 0.7886179, 1)
+colors = PackedColorArray(0.99999994, 0.22206691, 0.29544774, 1, 0.89113104, 0.49210942, 3.85046e-07, 1, 0.9158436, 0.5809209, 0.10615528, 1, 1, 0.88335985, 0.46765566, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rbask"]
+gradient = SubResource("Gradient_ktljq")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qqxfm"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ktljq"]
+noise = SubResource("FastNoiseLite_qqxfm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ud2m"]
+render_priority = 0
+shader = ExtResource("19_qqxfm")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_ktljq")
+shader_parameter/gradient = SubResource("GradientTexture2D_rbask")
+shader_parameter/alpha = 0.40000000596048
+shader_parameter/speed = Vector2(0, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_otr3d"]
 size = Vector2(20, 20)
 
@@ -559,9 +589,6 @@ script = ExtResource("1_fe2o3")
 [node name="Environment" parent="." unique_id=127690895 instance=ExtResource("1_sl1te")]
 is_static = true
 static_time = 23.0
-
-[node name="MoonLight" parent="Environment/Sky3D" parent_id_path=PackedInt32Array(127690895, 391357526) index="1" unique_id=1734741377]
-shadow_enabled = false
 
 [node name="SkyDome" parent="Environment/Sky3D" parent_id_path=PackedInt32Array(127690895, 391357526) index="2" unique_id=619039578]
 fog_density = 0.07800175
@@ -581,6 +608,7 @@ mouse_filter = 2
 
 [node name="Control" type="Control" parent="UI" unique_id=720855666]
 layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -0.00048828125
@@ -787,6 +815,11 @@ surface_material_override/1 = ExtResource("8_8ekit")
 surface_material_override/2 = ExtResource("9_n4uci")
 surface_material_override/3 = ExtResource("9_n4uci")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=108171184]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.6635096e-08, 0.6093401)
+mesh = SubResource("CylinderMesh_6ud2m")
+surface_material_override/0 = SubResource("ShaderMaterial_6ud2m")
+
 [node name="witch" parent="." unique_id=1939359455 instance=ExtResource("10_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0368886, 0.012749076, -1.8690553)
 
@@ -832,87 +865,115 @@ mesh = SubResource("PlaneMesh_otr3d")
 
 [node name="SpruceTree" parent="." unique_id=2101333332 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.823875, 4.7683716e-07, -9.038548)
+decorative = true
 
 [node name="SpruceTree2" parent="." unique_id=1279308475 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.432816, 4.7683716e-07, 7.756115)
+decorative = true
 
 [node name="SpruceTree3" parent="." unique_id=1525738463 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.039039, 9.536743e-07, 18.022488)
+decorative = true
 
 [node name="SpruceTree7" parent="." unique_id=1787620906 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.259956, 9.536743e-07, 9.961623)
+decorative = true
 
 [node name="SpruceTree8" parent="." unique_id=249064796 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7141075, 9.536743e-07, 16.186066)
+decorative = true
 
 [node name="SpruceTree9" parent="." unique_id=1497748034 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.820679, 9.536743e-07, 5.2719603)
+decorative = true
 
 [node name="SpruceTree10" parent="." unique_id=354765969 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.319584, 9.536743e-07, -3.7603254)
+decorative = true
 
 [node name="SpruceTree11" parent="." unique_id=785787436 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4996433, 9.536743e-07, -8.414164)
+decorative = true
 
 [node name="SpruceTree12" parent="." unique_id=1171011052 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0344353, 9.536743e-07, -8.520924)
+decorative = true
 
 [node name="SpruceTree13" parent="." unique_id=2045181673 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.387871, 9.536743e-07, 7.23158)
+decorative = true
 
 [node name="SpruceTree14" parent="." unique_id=333780510 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4975557, 9.536743e-07, 21.247116)
+decorative = true
 
 [node name="SpruceTree4" parent="." unique_id=183791579 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.409878, 9.536743e-07, 13.451652)
+decorative = true
 
 [node name="SpruceTree5" parent="." unique_id=1677633105 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6193495, 9.536743e-07, -0.8866744)
+decorative = true
 
 [node name="SpruceTree6" parent="." unique_id=1950215168 instance=ExtResource("13_877pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5610294, 9.536743e-07, -15.218959)
+decorative = true
 
 [node name="OakTree" parent="." unique_id=470150571 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.862423, 0, 15.166125)
+decorative = true
 
 [node name="OakTree2" parent="." unique_id=1895314598 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8175926, 0, 13.4890585)
+decorative = true
 
 [node name="OakTree3" parent="." unique_id=1604011435 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.960669, 0, 21.003326)
+decorative = true
 
 [node name="OakTree4" parent="." unique_id=257848961 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.664911, 0, 0.3962593)
+decorative = true
 
 [node name="OakTree5" parent="." unique_id=1658271171 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.858202, 0, -4.7954493)
+decorative = true
 
 [node name="OakTree6" parent="." unique_id=1809816103 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.502701, 0, -19.890228)
+decorative = true
 
 [node name="OakTree7" parent="." unique_id=2114319315 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.314548, 0, -7.811737)
+decorative = true
 
 [node name="OakTree8" parent="." unique_id=771167344 instance=ExtResource("14_ayp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.283644, 0, 17.312958)
+decorative = true
 
 [node name="MapleTree" parent="." unique_id=38234977 instance=ExtResource("15_y2j7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3109, 0, 5.2829967)
+decorative = true
 
 [node name="MapleTree2" parent="." unique_id=902283627 instance=ExtResource("15_y2j7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.015894, 0, -17.16156)
+decorative = true
 
 [node name="MapleTree3" parent="." unique_id=1401261581 instance=ExtResource("15_y2j7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6910057, 0, -27.344925)
+decorative = true
 
 [node name="MapleTree4" parent="." unique_id=438483854 instance=ExtResource("15_y2j7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.610271, 0, -13.163658)
+decorative = true
 
 [node name="MapleTree5" parent="." unique_id=1809732994 instance=ExtResource("15_y2j7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.180187, 0, 3.3018608)
+decorative = true
 
 [node name="MapleTree6" parent="." unique_id=1885985579 instance=ExtResource("15_y2j7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.545455, 0, 23.17744)
+decorative = true
 
 [node name="GlobalMusic" parent="." unique_id=1681396820 instance=ExtResource("23_qch7b")]
 playlist = SubResource("Resource_0fv5i")

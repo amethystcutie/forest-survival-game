@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ToolItem" format=3 uid="uid://q1yvee1ltn0q"]
+
+[ext_resource type="Script" uid="uid://236sjup78h18" path="res://scripts/items/tool_item.gd" id="1_v7vyo"]
+[ext_resource type="Texture2D" uid="uid://cbpn0gh7vmgp1" path="res://assets/textures/items/stone_axe.png" id="2_qmrc0"]
+
+[resource]
+script = ExtResource("1_v7vyo")
+tool_type = 2
+tool_tier = 1
+name = "Stone Axe"
+texture = ExtResource("2_qmrc0")
+max_count = 1
+metadata/_custom_type_script = "uid://236sjup78h18"

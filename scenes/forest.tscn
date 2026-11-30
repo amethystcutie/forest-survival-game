@@ -5,15 +5,13 @@
 [ext_resource type="AudioStream" uid="uid://b5woxpl8cvfuf" path="res://assets/sounds/music/forest.mp3" id="2_2arrk"]
 [ext_resource type="Script" uid="uid://cn28ajqmkw05v" path="res://scripts/items/inventory.gd" id="3_pyn53"]
 [ext_resource type="PackedScene" uid="uid://cdex0gpj15r41" path="res://scenes/ui/debug_hud.tscn" id="4_yj5dr"]
-[ext_resource type="Resource" uid="uid://dr5skulf2tuwd" path="res://items/leaf.tres" id="5_eos0w"]
 [ext_resource type="PackedScene" uid="uid://cew1nj6fqm5kn" path="res://scenes/objects/environment.tscn" id="11_eomrh"]
 [ext_resource type="TextureSetsResource" uid="uid://c1v4vnegge8q5" path="res://terrain_texture_sets.res" id="12_bjond"]
 [ext_resource type="Script" uid="uid://cdu2cg43ub8dd" path="res://scripts/items/item_stack.gd" id="14_cf55d"]
-[ext_resource type="Resource" uid="uid://ba3c8un817ufp" path="res://items/stick.tres" id="14_di0nb"]
 [ext_resource type="Image" uid="uid://dvsti7llxil40" path="res://scenes/Forest/Heightmap_0_0.res" id="19_65srx"]
 [ext_resource type="Image" uid="uid://dgpj3sp8e5i5v" path="res://scenes/Forest/Splatmap_0_0_0.res" id="20_di3lw"]
 [ext_resource type="PackedScene" uid="uid://bdom7t3rb0ajb" path="res://scenes/objects/item_spawner.tscn" id="21_qavbn"]
-[ext_resource type="Resource" uid="uid://bnfr26e27sukl" path="res://items/rock.tres" id="22_c2vyo"]
+[ext_resource type="Resource" uid="uid://bnfr26e27sukl" path="res://registry/items/rock.tres" id="22_c2vyo"]
 [ext_resource type="PackedScene" uid="uid://b8vrmo3yfko0d" path="res://scenes/time_music.tscn" id="27_soql2"]
 [ext_resource type="Texture2D" uid="uid://oaexdmr344vv" path="res://assets/textures/terrain/snow/Snow010A_1K-JPG_Color.jpg" id="28_a88r6"]
 [ext_resource type="Script" uid="uid://dgf66dbt7wgxn" path="res://scripts/nodes/music/playlist_resource.gd" id="28_u01n2"]
@@ -32,29 +30,8 @@
 [ext_resource type="PackedScene" uid="uid://c6r2yqhmfm85l" path="res://scenes/objects/resource_nodes/spruce_tree.tscn" id="47_jyv4r"]
 [ext_resource type="PackedScene" uid="uid://dwc5g84gwu067" path="res://scenes/objects/resource_nodes/blackberry_bush.tscn" id="48_lvx2t"]
 
-[sub_resource type="Resource" id="Resource_txw86"]
-script = ExtResource("14_cf55d")
-item = ExtResource("22_c2vyo")
-metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
-
-[sub_resource type="Resource" id="Resource_6u8po"]
-script = ExtResource("14_cf55d")
-item = ExtResource("14_di0nb")
-metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
-
-[sub_resource type="Resource" id="Resource_ja30q"]
-script = ExtResource("14_cf55d")
-item = ExtResource("5_eos0w")
-count = 3
-metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
-
 [sub_resource type="Resource" id="Resource_lvx2t"]
 script = ExtResource("3_pyn53")
-items = Dictionary[int, ExtResource("14_cf55d")]({
-0: SubResource("Resource_txw86"),
-1: SubResource("Resource_6u8po"),
-2: SubResource("Resource_ja30q")
-})
 metadata/_custom_type_script = "uid://cn28ajqmkw05v"
 
 [sub_resource type="SnowResource" id="SnowResource_lr7uy"]
@@ -159,24 +136,24 @@ light_volumetric_fog_energy = 3.0
 omni_range = 10.0
 
 [node name="GeneralSkeleton" parent="Player/Model/witch" parent_id_path=PackedInt32Array(1810151707, 748576642) index="0" unique_id=684220577]
-bones/0/position = Vector3(0.0045429403, 0.8070462, -0.080669895)
-bones/0/rotation = Quaternion(-0.03947227, -0.11592282, -0.004610502, 0.99246293)
-bones/2/rotation = Quaternion(0.0992455, 0.00011443087, 0.0002502533, 0.995063)
-bones/3/rotation = Quaternion(0.09924549, 0.00032607114, 0.00024347936, 0.99506295)
-bones/4/rotation = Quaternion(-0.099245384, -0.00022060047, -0.00025743185, 0.99506295)
-bones/5/rotation = Quaternion(0.071806505, 0.09578144, 0.007176775, 0.99278307)
-bones/7/rotation = Quaternion(0.49278995, 0.524805, 0.52803, -0.4504688)
-bones/8/rotation = Quaternion(-0.045524787, 0.8202954, -0.57004184, 0.009763806)
-bones/9/rotation = Quaternion(0.18789615, -0.66165566, 0.18704297, 0.7013714)
-bones/15/rotation = Quaternion(0.5449364, -0.4733092, -0.47572854, -0.50269794)
-bones/16/rotation = Quaternion(0.07542009, 0.82237494, -0.5638422, -0.009657599)
-bones/17/rotation = Quaternion(0.28979698, 0.5509084, -0.20813495, 0.7544518)
-bones/23/rotation = Quaternion(-0.0007977038, 0.13926882, 0.98366493, -0.114048086)
-bones/24/rotation = Quaternion(0.018431695, 0.9792266, -0.16820322, 0.111728355)
-bones/25/rotation = Quaternion(-0.094685756, 0.7232892, -0.6839946, 0.0062424964)
-bones/28/rotation = Quaternion(0.0008806115, -0.09163371, 0.9878017, 0.12589872)
-bones/29/rotation = Quaternion(-0.039498914, 0.92683625, -0.10918194, -0.3570627)
-bones/30/rotation = Quaternion(0.1712851, 0.63576996, -0.7526338, -0.00064272434)
+bones/0/position = Vector3(-0.001986076, 0.8083298, -0.07968667)
+bones/0/rotation = Quaternion(-0.04712799, -0.1158838, -0.00550471, 0.99212885)
+bones/2/rotation = Quaternion(0.086494274, 0.0001110132, 0.00025707955, 0.9962523)
+bones/3/rotation = Quaternion(0.086494304, 0.00031575322, 0.00025052324, 0.9962523)
+bones/4/rotation = Quaternion(-0.08649429, -0.00021366721, -0.0002626824, 0.9962523)
+bones/5/rotation = Quaternion(0.073550634, 0.09558226, 0.009493263, 0.99265516)
+bones/7/rotation = Quaternion(0.4890072, 0.5260995, 0.5268579, -0.45443597)
+bones/8/rotation = Quaternion(-0.057427555, 0.81842095, -0.5716585, 0.009791527)
+bones/9/rotation = Quaternion(0.18224889, -0.6559366, 0.17761828, 0.7106225)
+bones/15/rotation = Quaternion(0.5412186, -0.47415417, -0.47499865, -0.50659305)
+bones/16/rotation = Quaternion(0.093058474, 0.8253315, -0.55684566, -0.009537622)
+bones/17/rotation = Quaternion(0.29257584, 0.5413455, -0.20432495, 0.76131195)
+bones/23/rotation = Quaternion(-0.0008069812, 0.11801712, 0.98628604, -0.11537449)
+bones/24/rotation = Quaternion(0.01598436, 0.98268247, -0.14646673, 0.11237114)
+bones/25/rotation = Quaternion(-0.09816251, 0.72964066, -0.6766847, 0.009307554)
+bones/28/rotation = Quaternion(0.00080424635, -0.108793944, 0.9873918, 0.11498135)
+bones/29/rotation = Quaternion(-0.032791268, 0.9282603, -0.09140284, -0.3590307)
+bones/30/rotation = Quaternion(0.16962819, 0.64023054, -0.7492204, 5.2601117e-05)
 
 [node name="DebugHUD" parent="." unique_id=770356309 instance=ExtResource("4_yj5dr")]
 

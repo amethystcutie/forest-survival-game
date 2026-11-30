@@ -37,6 +37,19 @@ func _ready() -> void:
 	update_times()
 	
 	GameSettings.update_settings.connect(update_times)
+	GameSettings.update_settings.connect(update_graphics)
+	
+func update_graphics() -> void:
+	var env: Environment = $Sky3D.environment
+	var graphics: GraphicsProfile = GameSettings.active_profile.graphics
+	
+	env.sdfgi_enabled = graphics.sdfgi
+	if graphics.volumetric_fog:
+		env.volumetric_fog_enabled = true
+		env.fog_enabled = false
+	else:
+		env.volumetric_fog_enabled = false
+		env.fog_enabled = true
 	
 func update_times() -> void:
 	time_of_day = TimeManager.DayTime.DAY

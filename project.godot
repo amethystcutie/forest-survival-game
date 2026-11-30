@@ -25,6 +25,7 @@ TimeManager="*uid://ic3ti7co3b7q"
 GameSettings="*uid://kjys6y8808qw"
 SceneManager="*uid://b7tngb7uoojt1"
 DebugMenu="*uid://d2jmyjnc0ri3f"
+Registry="*uid://cyb55lyfolcfj"
 
 [display]
 
@@ -432,7 +433,9 @@ hint={
 
 [physics]
 
+common/physics_ticks_per_second=30
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

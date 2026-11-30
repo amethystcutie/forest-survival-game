@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://cpucb4nhx41al" path="res://scenes/objects/resource_node.tscn" id="1_kblaf"]
 [ext_resource type="Script" uid="uid://cdu2cg43ub8dd" path="res://scripts/items/item_stack.gd" id="2_5n2jy"]
 [ext_resource type="ArrayMesh" uid="uid://dgycci2k83sx2" path="res://assets/models/terrain/trees/maple_tree.glb" id="2_spdnl"]
-[ext_resource type="Resource" uid="uid://ba3c8un817ufp" path="res://items/stick.tres" id="3_l1pyu"]
+[ext_resource type="Resource" uid="uid://ba3c8un817ufp" path="res://registry/items/stick.tres" id="3_l1pyu"]
 [ext_resource type="Texture2D" uid="uid://bdftnsa5h8arn" path="res://assets/textures/terrain/bark/Bark014_1K-JPG_Color.jpg" id="3_r553n"]
 [ext_resource type="Texture2D" uid="uid://cbrdgygu2wb78" path="res://assets/textures/terrain/bark/Bark014_1K-JPG_AmbientOcclusion.jpg" id="4_6ab6r"]
-[ext_resource type="Resource" uid="uid://c8fphxwvo02ue" path="res://items/log.tres" id="4_dblc3"]
+[ext_resource type="Resource" uid="uid://c8fphxwvo02ue" path="res://registry/items/log.tres" id="4_dblc3"]
 [ext_resource type="Texture2D" uid="uid://ctqyhs7pxjhgv" path="res://assets/textures/terrain/bark/Bark014_1K-JPG_NormalGL.jpg" id="5_5n2jy"]
-[ext_resource type="Resource" uid="uid://dr5skulf2tuwd" path="res://items/leaf.tres" id="5_l1pyu"]
+[ext_resource type="Resource" uid="uid://dr5skulf2tuwd" path="res://registry/items/leaf.tres" id="5_l1pyu"]
 [ext_resource type="Texture2D" uid="uid://cghbhxbx0r6ua" path="res://assets/textures/terrain/bark/Bark014_1K-JPG_Roughness.jpg" id="6_l1pyu"]
 [ext_resource type="AudioStream" uid="uid://dqiow3djt2g2i" path="res://assets/sounds/wood.ogg" id="6_y2sss"]
 [ext_resource type="Shader" uid="uid://co7vt81sou20q" path="res://shaders/leaves.gdshader" id="7_dblc3"]
@@ -28,10 +28,19 @@ item = ExtResource("4_dblc3")
 count = 3
 metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
 
-[sub_resource type="Resource" id="Resource_y2sss"]
+[sub_resource type="Resource" id="Resource_0001q"]
+script = ExtResource("2_5n2jy")
+item = ExtResource("3_l1pyu")
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[sub_resource type="Resource" id="Resource_hac0p"]
 script = ExtResource("2_5n2jy")
 item = ExtResource("5_l1pyu")
-count = 5
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[sub_resource type="Resource" id="Resource_2a1p1"]
+script = ExtResource("2_5n2jy")
+item = ExtResource("5_l1pyu")
 metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_r04tw"]
@@ -141,13 +150,20 @@ transitions = ["Start", "grow", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-9, -86)
 
 [node name="MapleTree" unique_id=2101333332 node_paths=PackedStringArray("model", "hitbox", "collider") instance=ExtResource("1_kblaf")]
-drops = Array[ExtResource("2_5n2jy")]([SubResource("Resource_7jawt"), SubResource("Resource_jyv4r"), SubResource("Resource_y2sss")])
+drops = Array[ExtResource("2_5n2jy")]([SubResource("Resource_7jawt"), SubResource("Resource_jyv4r")])
 model = NodePath("Model")
 hitbox = NodePath("Area3D")
 collider = NodePath("CollisionShape3D")
-max_health = 6
+required_tool = 2
+tool_tier = 1
+max_health = 7
 hit_sound = ExtResource("6_y2sss")
 break_sound = ExtResource("6_y2sss")
+passive_drops = Array[ExtResource("2_5n2jy")]([SubResource("Resource_0001q"), SubResource("Resource_hac0p"), SubResource("Resource_2a1p1")])
+min_passive_time = 7.0
+max_passive_time = 26.0
+passive_min_offset = Vector3(2, 4, 0)
+passive_max_offset = Vector3(5, 6, 0)
 
 [node name="Area3D" type="Area3D" parent="." index="0" unique_id=308182233]
 collision_layer = 32

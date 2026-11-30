@@ -4,9 +4,6 @@ extends Resource
 @export var item: Item
 @export var count: int = 1
 
-func is_empty() -> bool:
-	return item == null or count < 1
-
 static func empty() -> ItemStack:
 	return ItemStack.init(null, 0)
 
@@ -43,3 +40,11 @@ func can_subtract(amount: int) -> bool:
 func usable() -> bool:
 	if is_empty(): return false
 	return item.usable
+
+func is_empty() -> bool:
+	return item == null or count < 1
+	
+static func this_is_empty(stack: ItemStack) -> bool:
+	if stack != null:
+		return stack.item == null or stack.count < 1
+	else: return true

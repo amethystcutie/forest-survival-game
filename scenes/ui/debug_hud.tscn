@@ -8,7 +8,27 @@
 [ext_resource type="Texture2D" uid="uid://bupawcp00qb56" path="res://assets/textures/ui/icons/hunger.png" id="5_l6uss"]
 [ext_resource type="Script" uid="uid://cay72anrcxlxc" path="res://scripts/ui/debug/hints.gd" id="7_mk4nq"]
 [ext_resource type="Script" uid="uid://kghra7kty8au" path="res://scripts/ui/debug/date_time.gd" id="8_hwst7"]
-[ext_resource type="Texture2D" uid="uid://bp2ewxr8f8rud" path="res://assets/textures/ui/circle.png" id="9_8toqh"]
+[ext_resource type="Texture2D" uid="uid://dfrtolibgtlh6" path="res://assets/textures/ui/clock.png" id="10_0hpse"]
+[ext_resource type="Script" uid="uid://ctds102oj0uk0" path="res://scripts/ui/debug/crafting.gd" id="10_edbdg"]
+[ext_resource type="Shader" uid="uid://v5kw3k15k7aj" path="res://shaders/blur.gdshader" id="11_edbdg"]
+[ext_resource type="PackedScene" uid="uid://p1tcyab0t3t0" path="res://scenes/ui/recipe.tscn" id="12_l82f3"]
+
+[sub_resource type="Gradient" id="Gradient_edbdg"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.09285986, 0.07253534, 0.20202255, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l82f3"]
+gradient = SubResource("Gradient_edbdg")
+width = 1
+height = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hpse"]
+shader = ExtResource("11_edbdg")
+shader_parameter/filter = SubResource("GradientTexture2D_l82f3")
+shader_parameter/transition = 0.0
+shader_parameter/intensity = 0.686000032585
+shader_parameter/blur = 1.5
+shader_parameter/opacity = 0.93200004427
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a88r6"]
 bg_color = Color(0.66541487, 0.3969, 0.81, 0.42745098)
@@ -65,19 +85,19 @@ corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mk4nq"]
 
-[sub_resource type="Gradient" id="Gradient_8toqh"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0, 0, 0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_imaij"]
+atlas = ExtResource("10_0hpse")
+region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_0hpse"]
-gradient = SubResource("Gradient_8toqh")
-width = 1
-height = 20
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ejsc"]
+atlas = ExtResource("10_0hpse")
+region = Rect2(256, 0, 64, 256)
 
 [node name="DebugHUD" type="CanvasLayer" unique_id=770356309]
 layer = 30
 
 [node name="InventoryBG" type="Panel" parent="." unique_id=319725386]
+material = SubResource("ShaderMaterial_0hpse")
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 336.0
@@ -108,12 +128,11 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_hwst7")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Performance/Panel" unique_id=1218542715]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
+offset_top = -54.0
+offset_right = 365.0
 grow_vertical = 0
 
 [node name="FPS" type="Label" parent="Performance/Panel/VBoxContainer" unique_id=2092302938]
@@ -121,6 +140,12 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "FPS: 0"
+
+[node name="Coordinates" type="Label" parent="Performance/Panel/VBoxContainer" unique_id=575206250]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "0, 0, 0"
 
 [node name="Stats" type="Control" parent="." unique_id=728299198]
 layout_mode = 3
@@ -261,9 +286,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -20.0
-offset_bottom = 20.0
+offset_left = -56.0
+offset_top = -4.0
+offset_right = -16.0
+offset_bottom = 36.0
 grow_horizontal = 0
 grow_vertical = 2
 script = ExtResource("7_mk4nq")
@@ -293,8 +319,9 @@ Right click to use item
 Esc to pause game
 H to toggle these hints
 
-Hit things to harvest them
-Collect berries for food!"
+Find resources on the ground
+Collect berries for food
+Craft tools and use them to chop trees"
 horizontal_alignment = 2
 
 [node name="DateTime" type="Control" parent="." unique_id=281352845]
@@ -310,83 +337,92 @@ grow_horizontal = 0
 script = ExtResource("8_hwst7")
 
 [node name="Label" type="Label" parent="DateTime" unique_id=2008015607]
+visible = false
 layout_mode = 1
 offset_left = -176.0
 offset_right = 7.0
 offset_bottom = 23.0
 text = "day 1, time: 1.0987480"
 
-[node name="DayClock" type="Control" parent="DateTime" unique_id=1504190605]
+[node name="DayClock" type="MarginContainer" parent="DateTime" unique_id=1089405730]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -80.0
-offset_top = 32.0
-offset_right = -39.999996
-offset_bottom = 72.0
+offset_left = -90.0
+offset_bottom = 90.0
 grow_horizontal = 0
-scale = Vector2(1.66, 1.66)
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="DateTime/DayClock" unique_id=912148506]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.6755161
-pivot_offset_ratio = Vector2(0.5, 0.5)
-max_value = 24.0
-step = 0.001
-value = 17.592
-fill_mode = 4
-nine_patch_stretch = true
-texture_under = ExtResource("9_8toqh")
-texture_progress = ExtResource("9_8toqh")
-tint_under = Color(0.40020004, 0.42435, 0.69, 1)
-tint_progress = Color(0.87, 0.60204005, 0.50460005, 1)
+[node name="TextureRect2" type="TextureRect" parent="DateTime/DayClock" unique_id=1743587088]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = -0.10471976
+texture = SubResource("AtlasTexture_imaij")
+expand_mode = 3
+stretch_mode = 5
 
-[node name="TextureProgressBar2" type="TextureProgressBar" parent="DateTime/DayClock" unique_id=95454349]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.6755161
-pivot_offset_ratio = Vector2(0.5, 0.5)
-max_value = 24.0
-step = 0.001
-value = 12.792
-fill_mode = 4
-nine_patch_stretch = true
-texture_progress = ExtResource("9_8toqh")
-tint_under = Color(0.1517, 0.16989166, 0.37, 1)
-tint_progress = Color(0.87492144, 0.78504956, 0.50613993, 1)
+[node name="TextureRect" type="TextureRect" parent="DateTime/DayClock" unique_id=1190241990]
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_0ejsc")
+expand_mode = 3
+stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="DateTime/DayClock" unique_id=1380791207]
+[node name="Crafting" type="Control" parent="." unique_id=828638010]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 320.0
+grow_horizontal = 0
+script = ExtResource("10_edbdg")
+recipe_scene = ExtResource("12_l82f3")
+
+[node name="InventoryBG" type="Panel" parent="Crafting" unique_id=329623943]
+material = SubResource("ShaderMaterial_0hpse")
 layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -0.5
-offset_right = 0.5
-grow_horizontal = 2
+offset_left = -192.0
+grow_horizontal = 0
 grow_vertical = 2
-pivot_offset = Vector2(0.5, 20)
-texture = SubResource("GradientTexture2D_0hpse")
-stretch_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a88r6")
+
+[node name="MarginContainer" type="MarginContainer" parent="Crafting" unique_id=1472743368]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -194.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Crafting/MarginContainer" unique_id=737516024]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Crafting/MarginContainer/ScrollContainer" unique_id=259212199]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Crafting" unique_id=1468525698]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 6.0
+offset_right = -101.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "Crafting"

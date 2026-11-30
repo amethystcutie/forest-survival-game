@@ -73,8 +73,21 @@ func has_all(tests: Array[ItemStack]) -> bool:
 	return true
 
 func take(stack: ItemStack) -> bool:
-	if !has(stack): return false
+	if !has(stack.copy()):
+		print("missing %sx %s" % [stack.count, stack.item.name])
+		return false
 	
+	var owed := stack.count
 	
+	for v in items.values():
+		print("need %s more %s" % [owed, stack.item.name])
+		if owed == 0: break
+		if v.item != stack.item: continue
+		if v.count >= owed:
+			v.count -= owed
+			owed = 0
+		else:
+			owed -= v.count
+			v.count = 0
 	
 	return true

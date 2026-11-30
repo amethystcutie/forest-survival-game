@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GraphicsProfile" format=3 uid="uid://drg0g8oafr5g1"]
+
+[ext_resource type="Script" uid="uid://d1f0rxa3o1sc7" path="res://scripts/global/settings/graphics_profile.gd" id="1_circ4"]
+
+[resource]
+script = ExtResource("1_circ4")
+volumetric_fog = true
+metadata/_custom_type_script = "uid://d1f0rxa3o1sc7"

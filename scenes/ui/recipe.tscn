@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://p1tcyab0t3t0"]
+
+[ext_resource type="Script" uid="uid://dxi8vh84tvmmc" path="res://scripts/ui/debug/recipe.gd" id="1_mtwoh"]
+[ext_resource type="PackedScene" uid="uid://clhiaqw47a7ve" path="res://scenes/ui/container_slot.tscn" id="5_tc7c6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_edbdg"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16640142, 0.14803925, 0.38602006, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l82f3"]
+bg_color = Color(0.43931508, 0.42803583, 0.82271737, 0.25882354)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5079811, 0.39853922, 0.8151763, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uqvtj"]
+bg_color = Color(0.28427005, 0.26365578, 0.30475423, 0.5529412)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.54251796, 0.51304686, 0.5720839, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Recipe" type="HBoxContainer" unique_id=1649806192]
+alignment = 2
+script = ExtResource("1_mtwoh")
+output_slot_style = SubResource("StyleBoxFlat_edbdg")
+output_slot_hover_style = SubResource("StyleBoxFlat_l82f3")
+output_slot_disabled_style = SubResource("StyleBoxFlat_uqvtj")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=1289020260]
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+alignment = 2
+
+[node name="Label" type="Label" parent="." unique_id=16641357]
+layout_mode = 2
+text = "~>"
+
+[node name="ContainerSlot" parent="." unique_id=1127292919 instance=ExtResource("5_tc7c6")]
+layout_mode = 2
