@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://banp6deumx5fs"]
+
+[ext_resource type="Script" uid="uid://cdu2cg43ub8dd" path="res://scripts/items/item_stack.gd" id="1_7onty"]
+[ext_resource type="Script" uid="uid://yc0xlqin6lo8" path="res://scripts/items/recipe.gd" id="2_05l3j"]
+[ext_resource type="Resource" uid="uid://ba3c8un817ufp" path="res://registry/items/stick.tres" id="2_r5qj4"]
+[ext_resource type="Resource" uid="uid://bnfr26e27sukl" path="res://registry/items/rock.tres" id="3_kwdq4"]
+[ext_resource type="Resource" uid="uid://cuou0vjx8t6wu" path="res://registry/items/tools/stone_sword.tres" id="4_ixbih"]
+
+[sub_resource type="Resource" id="Resource_kwdq4"]
+script = ExtResource("1_7onty")
+item = ExtResource("2_r5qj4")
+count = 4
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[sub_resource type="Resource" id="Resource_ixbih"]
+script = ExtResource("1_7onty")
+item = ExtResource("3_kwdq4")
+count = 3
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[sub_resource type="Resource" id="Resource_r5qj4"]
+script = ExtResource("1_7onty")
+item = ExtResource("4_ixbih")
+metadata/_custom_type_script = "uid://cdu2cg43ub8dd"
+
+[resource]
+script = ExtResource("2_05l3j")
+output = SubResource("Resource_r5qj4")
+ingredients = Array[ExtResource("1_7onty")]([SubResource("Resource_kwdq4"), SubResource("Resource_ixbih")])
+metadata/_custom_type_script = "uid://yc0xlqin6lo8"

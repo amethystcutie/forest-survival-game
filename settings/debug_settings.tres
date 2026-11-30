@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SettingsProfile" format=3 uid="uid://cnla7giw1tq3i"]
+
+[ext_resource type="Script" uid="uid://di6rlnvrq20i2" path="res://scripts/global/settings/debug_settings.gd" id="1_j0hiq"]
+[ext_resource type="Resource" uid="uid://drg0g8oafr5g1" path="res://settings/graphics_profiles/high.tres" id="2_j0hiq"]
+[ext_resource type="Script" uid="uid://vojcylqi31ug" path="res://scripts/global/settings/settings_profile.gd" id="3_txin4"]
+
+[sub_resource type="Resource" id="Resource_oinuj"]
+script = ExtResource("1_j0hiq")
+metadata/_custom_type_script = "uid://di6rlnvrq20i2"
+
+[resource]
+script = ExtResource("3_txin4")
+music_muted = true
+graphics = ExtResource("2_j0hiq")
+debug_mode = true
+debug_settings = SubResource("Resource_oinuj")
+metadata/_custom_type_script = "uid://vojcylqi31ug"

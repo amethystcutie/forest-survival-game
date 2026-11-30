@@ -58,7 +58,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/scroll_hint_vertical_color = Color(0.89261824, 0.35435846, 0.6160892, 1)
 draw_focus_border = true
-scroll_vertical = 100
+scroll_vertical = 96
 horizontal_scroll_mode = 0
 scroll_hint_mode = 4
 
@@ -201,18 +201,6 @@ text = "Graphics Profile:"
 [node name="OptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/GraphicsProfile" unique_id=1839148160]
 layout_mode = 2
 size_flags_horizontal = 3
-selected = 1
-item_count = 5
-popup/item_0/text = "Ultra"
-popup/item_0/id = 0
-popup/item_1/text = "High"
-popup/item_1/id = 1
-popup/item_2/text = "Medium"
-popup/item_2/id = 2
-popup/item_3/text = "Low"
-popup/item_3/id = 3
-popup/item_4/text = "Potato"
-popup/item_4/id = 4
 
 [node name="GraphicsSettings" type="FoldableContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1232848863]
 unique_name_in_owner = true

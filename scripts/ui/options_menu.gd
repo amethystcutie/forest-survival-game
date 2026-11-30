@@ -6,6 +6,13 @@ func _ready() -> void:
 	# Sound
 	%GameVolume/HSlider.value_changed.connect(set_game_volume)
 	%MusicVolume/HSlider.value_changed.connect(set_music_volume)
+	%GameVolume/MuteButton.toggled.connect(func(toggled_on: bool):
+		GameSettings.active_profile.game_muted = toggled_on
+		update_settings())
+	%MusicVolume/MuteButton.toggled.connect(func(toggled_on: bool):
+		GameSettings.active_profile.music_muted = toggled_on
+		update_settings())
+	
 	
 	# Interface
 	
@@ -14,6 +21,13 @@ func _ready() -> void:
 		update_settings())
 	
 	# Graphics
+	%GraphicsProfile/OptionButton.item_selected.connect(switch_graphics)
+	%GlobalIllumination/CheckButton.toggled.connect(func(toggled_on: bool):
+		GameSettings.active_profile.graphics.sdfgi = toggled_on
+		update_settings())
+	%VolumetricFog/CheckButton.toggled.connect(func(toggled_on: bool):
+		GameSettings.active_profile.graphics.volumetric_fog = toggled_on
+		update_settings())
 	
 	# Debug
 	%EnableDebug/CheckButton.toggled.connect(func(toggled_on: bool):
@@ -40,6 +54,12 @@ func set_music_volume(percent: float) -> void:
 # Interface
 
 # Graphics
+func switch_graphics(idx: int):
+	var profile: String = %GraphicsProfile/OptionButton.get_item_text(idx)
+	GameSettings.active_profile.graphics = GameSettings.graphics_profiles[profile]
+	update_settings()
+	%GlobalIllumination/CheckButton.button_pressed = GameSettings.active_profile.graphics.sdfgi
+	%VolumetricFog/CheckButton.button_pressed = GameSettings.active_profile.graphics.volumetric_fog
 
 # Debug
 func set_time_scale(value: float) -> void:
@@ -58,5 +78,11 @@ func load_settings() -> void:
 	%MusicVolume/HSlider.value = GameSettings.active_profile.music_volume * 100.0
 	
 	%LegibleFont/CheckButton.button_pressed = GameSettings.active_profile.legible_font
+	
+	for profile in GameSettings.graphics_profiles:
+		%GraphicsProfile/OptionButton.add_item(profile)
+		
+	%GlobalIllumination/CheckButton.button_pressed = GameSettings.active_profile.graphics.sdfgi
+	%VolumetricFog/CheckButton.button_pressed = GameSettings.active_profile.graphics.volumetric_fog
 	
 	%EnableDebug/CheckButton.button_pressed = GameSettings.active_profile.debug_mode
